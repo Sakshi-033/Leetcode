@@ -1,0 +1,40 @@
+class Solution {
+    public int solve(int[] price, int m, int r, int[][] dp) {
+        if (r == 0) {
+            return 0;
+        }
+
+      
+        if (m == 0) {
+            return r * price[0];
+        }
+
+        if (dp[m][r] != -1) {
+            return dp[m][r];
+        }
+
+        int nt = 0 + solve(price, m - 1, r, dp);
+ 
+        int take = Integer.MIN_VALUE;
+        int rodLength = m + 1;
+
+        if (rodLength <= r) {
+            take = price[m] + solve(price, m, r - rodLength, dp);
+        }
+
+        dp[m][r] = Math.max(take, nt);
+        return dp[m][r];
+    }
+
+    public int cutRod(int[] price) {
+        int n = price.length;
+        int[][] dp = new int[n][n + 1];
+
+        for (int i = 0; i < n; i++) {
+            Arrays.fill(dp[i], -1);
+        }
+
+       
+        return solve(price, n - 1, n, dp);
+    }
+}
